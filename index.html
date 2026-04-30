@@ -1,0 +1,1249 @@
+<head>
+  <meta charset="UTF-8" />
+  <title>Synergy Lab – Habit 6 Mastery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts: Orbitron (futuristic), Inter (modern), Playfair Display (elegant) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg:#050816;--accent:#7c3aed;--accent-2:#22c55e;--text:#f3f4f6;--muted:#d1d5db;
+      --card:#111827;--danger:#ef4444;--radius-lg:18px;--radius-md:12px;
+      --shadow-soft:0 18px 45px rgba(0,0,0,.55);--shadow-sm:0 10px 25px rgba(0,0,0,.35);
+      --transition-fast:.18s ease-out;--transition-med:.25s ease-out
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    body{
+      font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:radial-gradient(circle at top,#1f2937 0,#020617 45%,#000 100%);
+      color:var(--text);line-height:1.7;scroll-behavior:smooth
+    }
+
+    p,li{font-size:1rem}
+    img{max-width:100%;display:block}
+
+    header{
+      position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);
+      background:rgba(2,6,23,.9);border-bottom:1px solid rgba(148,163,184,.15)
+    }
+
+    .nav-inner{
+      max-width:1120px;margin:auto;padding:.75rem 1.25rem;
+      display:flex;justify-content:space-between;align-items:center
+    }
+
+    .logo{display:flex;gap:.6rem;align-items:center}
+
+    .logo-icon{
+      width:38px;height:38px;border-radius:50%;
+      background:conic-gradient(#22c55e,#7c3aed,#06b6d4,#22c55e);
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:700;font-family:"Orbitron",sans-serif;font-size:.95rem
+    }
+
+    .logo-text-main{
+      font-weight:700;letter-spacing:.12em;font-size:.85rem;text-transform:uppercase;
+      font-family:"Orbitron",sans-serif
+    }
+
+    .logo-text-sub{font-size:.75rem;color:#9ca3af}
+
+    nav ul{display:flex;gap:1.25rem;list-style:none;font-size:.9rem}
+    nav a{color:#9ca3af;position:relative;padding-bottom:2px}
+    nav a:hover{color:#fff}
+
+    nav a::after{
+      content:"";position:absolute;left:0;bottom:0;width:0;height:2px;
+      background:linear-gradient(to right,var(--accent),var(--accent-2));transition:.2s
+    }
+    nav a:hover::after{width:100%}
+
+    main{max-width:1120px;margin:auto;padding:1.5rem}
+    section{margin-top:3rem}
+
+    .hero{
+      display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center;margin-top:2rem
+    }
+
+    .hero-kicker{
+      font-size:.8rem;text-transform:uppercase;letter-spacing:.18em;color:var(--accent-2);
+      font-weight:600;margin-bottom:.6rem
+    }
+
+    .hero-title{
+      font-family:"Orbitron",sans-serif;
+      font-size:clamp(2.6rem,3.4vw+1rem,3.6rem);
+      line-height:1.1;font-weight:700;margin-bottom:.5rem;
+      text-transform:uppercase;
+    }
+
+    .hero-title span{
+      background:linear-gradient(to right,#a855f7,#22c55e,#06b6d4);
+      -webkit-background-clip:text;color:transparent
+    }
+
+    .hero-subtitle{
+      font-family:"Playfair Display",serif;
+      color:var(--muted);max-width:32rem;font-size:1.02rem;margin-bottom:1.2rem
+    }
+
+    .btn-primary,.btn-ghost{
+      border-radius:999px;padding:.7rem 1.4rem;font-size:.9rem;border:none;cursor:pointer;
+      display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;
+      transition:transform var(--transition-fast),box-shadow var(--transition-fast),
+      background var(--transition-fast),color var(--transition-fast)
+    }
+
+    .btn-primary{
+      background:radial-gradient(circle at top left,#22c55e,#7c3aed);
+      color:#f9fafb;box-shadow:0 18px 40px rgba(124,58,237,.55);
+      font-family:"Orbitron",sans-serif;text-transform:uppercase;font-size:.8rem;letter-spacing:.12em
+    }
+
+    .btn-primary:hover{transform:translateY(-1px) scale(1.01);box-shadow:0 22px 55px rgba(124,58,237,.7)}
+
+    .btn-ghost{
+      background:rgba(15,23,42,.9);color:var(--muted);
+      border:1px solid rgba(148,163,184,.4);font-weight:500
+    }
+
+    .btn-ghost:hover{background:rgba(15,23,42,1);color:#fff;transform:translateY(-1px)}
+
+    .image-main{
+      height:230px;overflow:hidden;border-radius:var(--radius-lg);
+      border:1px solid rgba(148,163,184,.3);box-shadow:var(--shadow-soft)
+    }
+
+    .image-main img{width:100%;height:100%;object-fit:cover}
+
+    h2.section-title{
+      font-family:"Playfair Display",serif;font-size:1.9rem;margin-bottom:.4rem
+    }
+
+    .section-subtitle{color:var(--muted);max-width:32rem;margin-bottom:1rem}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+
+    .card{
+      background:rgba(17,24,39,.9);padding:1rem;border-radius:var(--radius-lg);
+      border:1px solid rgba(148,163,184,.3);box-shadow:var(--shadow-soft)
+    }
+
+    .card h3{
+      font-family:"Playfair Display",serif;font-size:1.1rem;margin-bottom:.3rem
+    }
+
+    .do-dont{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+    .quiz-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem}
+
+    .quiz-card{
+      background:rgba(15,23,42,.95);padding:1rem;border-radius:var(--radius-lg);
+      border:1px solid rgba(148,163,184,.4)
+    }
+
+    .quiz-card label{font-size:.9rem;color:var(--muted)}
+
+    .quiz-card select{
+      margin:.3rem 0 .8rem;background:rgba(15,23,42,.95);color:#fff;
+      border-radius:999px;border:1px solid rgba(148,163,184,.6);padding:.25rem .7rem;font-size:.9rem
+    }
+
+    #quiz-question{font-weight:600;margin-bottom:.6rem}
+    #quiz-options{display:grid;gap:.45rem}
+
+    .quiz-option{
+      background:rgba(30,41,59,.9);border:1px solid rgba(148,163,184,.4);
+      padding:.6rem;border-radius:var(--radius-md);cursor:pointer;
+      color:#fff!important;text-align:left;font-size:.92rem
+    }
+
+    .quiz-option.correct{background:rgba(22,163,74,.2);border-color:#22c55e}
+    .quiz-option.incorrect{background:rgba(239,68,68,.2);border-color:#ef4444}
+
+    #quiz-feedback{min-height:2rem;font-size:.9rem;color:var(--muted);margin-top:.4rem}
+
+    .final-score{
+      background:rgba(15,23,42,.98);padding:1rem;border-radius:var(--radius-md);
+      border:1px solid rgba(148,163,184,.4);margin-top:1rem;font-size:.9rem
+    }
+
+    .hidden{display:none}
+
+    @media(max-width:900px){
+      .hero,.grid-3,.do-dont,.quiz-layout{grid-template-columns:1fr}
+      nav ul{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-icon">H6</div>
+      <div>
+        <div class="logo-text-main">Synergy Lab</div>
+        <div class="logo-text-sub">Habit 6 · The 7 Habits</div>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#what">What</a></li>
+        <li><a href="#use">Use</a></li>
+        <li><a href="#pitfalls">Pitfalls</a></li>
+        <li><a href="#profiles">Profiles</a></li>
+        <li><a href="#advanced">Advanced</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-kicker">Habit 6 · Synergize</div>
+    <h1 class="hero-title">
+      Turn differences into <span>creative breakthroughs</span>
+    </h1>
+    <p class="hero-subtitle">
+      Synergy is the art of combining perspectives so deeply that you create solutions
+      no one could have imagined alone.
+    </p>
+    <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+      <button class="btn-primary" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">
+        Start Synergy Quiz
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('what').scrollIntoView({behavior:'smooth'})">
+        Learn the core idea
+      </button>
+    </div>
+  </div>
+
+  <div class="image-main">
+    <img loading="eager" fetchpriority="high"
+      src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=1200"
+      alt="Abstract collaboration illustration" />
+  </div>
+</section>
+
+<!-- WHAT SYNERGY IS -->
+<section id="what">
+  <h2 class="section-title">What synergy really is</h2>
+  <p class="section-subtitle">
+    Synergy is not compromise — it’s the discovery of a better solution that neither
+    person could have created alone.
+  </p>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3>The third alternative</h3>
+      <p>“Not your way or my way, but a better way.” That’s the heart of synergy.</p>
+    </div>
+    <div class="card">
+      <h3>Differences as assets</h3>
+      <p>Instead of fighting differences, synergy treats them as raw material for creativity.</p>
+    </div>
+    <div class="card">
+      <h3>Built on trust</h3>
+      <p>Without win‑win intent and real listening, synergy collapses into debate or manipulation.</p>
+    </div>
+  </div>
+
+  <!-- EXPANDED CONTENT -->
+  <p style="margin-top:1.2rem">
+    Synergy is the highest form of cooperation. It’s what happens when people don’t just
+    work together — they think together. It’s the moment when differences stop being
+    obstacles and start becoming catalysts for creativity.
+  </p>
+
+  <p>
+    True synergy requires three conditions:
+  </p>
+
+  <ul>
+    <li><strong>High trust</strong> — people feel safe to share honestly.</li>
+    <li><strong>High cooperation</strong> — people want a shared win, not a personal win.</li>
+    <li><strong>Valuing differences</strong> — not tolerating them, but actively seeking them.</li>
+  </ul>
+
+  <p>
+    When these conditions are present, synergy becomes not just possible, but natural.
+  </p>
+</section>
+
+<!-- WHY SYNERGY MATTERS -->
+<section id="why">
+  <h2 class="section-title">Why synergy matters</h2>
+  <p class="section-subtitle">
+    In a world of complexity, synergy is the skill that turns diverse teams into innovative teams.
+  </p>
+
+  <p>
+    No single person sees the whole picture. Every individual brings a unique lens shaped by
+    their experiences, strengths, fears, and values. When those lenses combine, the group
+    sees more — and can create more — than any individual could alone.
+  </p>
+
+  <ul>
+    <li>It transforms disagreements into breakthroughs.</li>
+    <li>It turns tension into energy.</li>
+    <li>It turns “your idea vs. my idea” into “our best idea.”</li>
+  </ul>
+</section>
+
+<!-- HOW TO USE SYNERGY -->
+<section id="use">
+  <h2 class="section-title">How to practice synergy</h2>
+  <p class="section-subtitle">
+    Use this simple flow in conflicts, projects, and everyday conversations.
+  </p>
+
+  <div class="card">
+    <p>
+      <strong>1.</strong> Start with a win‑win mindset.<br/>
+      <strong>2.</strong> Seek first to understand the other person fully.<br/>
+      <strong>3.</strong> Share your own view clearly and respectfully.<br/>
+      <strong>4.</strong> Brainstorm “third alternatives” together.<br/>
+      <strong>5.</strong> Choose and commit to the best synergistic option.
+    </p>
+  </div>
+
+  <!-- EXPANDED CONTENT -->
+  <h3 style="margin-top:1.5rem;font-family:'Playfair Display',serif">The deeper process</h3>
+
+  <h4>Start with a win‑win mindset</h4>
+  <p>
+    Before the conversation even begins, decide that you’re not trying to win. You’re
+    trying to create something better than either side currently sees.
+  </p>
+
+  <h4>Seek first to understand</h4>
+  <p>
+    Listen until the other person feels understood. Not “heard,” not “acknowledged” —
+    understood. This is the emotional foundation of synergy.
+  </p>
+
+  <h4>Share your perspective clearly</h4>
+  <p>
+    Once trust is established, share your own needs, concerns, and ideas. Be honest,
+    but not combative. You’re adding your piece to the puzzle.
+  </p>
+
+  <h4>Brainstorm third alternatives</h4>
+  <p>
+    This is where synergy happens. Suspend judgment. Explore possibilities. Build on
+    each other’s ideas. Ask questions like:
+  </p>
+
+  <ul>
+    <li>“What if we combined these two ideas?”</li>
+    <li>“What would a solution look like that meets both of our needs?”</li>
+    <li>“What are we not seeing yet?”</li>
+  </ul>
+
+  <h4>Choose the best synergistic option</h4>
+  <p>
+    The final solution should feel energizing, not draining. Both sides should feel
+    respected, understood, and excited about the path forward.
+  </p>
+</section>
+
+<!-- PITFALLS -->
+<section id="pitfalls">
+  <h2 class="section-title">What kills synergy</h2>
+  <p class="section-subtitle">
+    These patterns quietly destroy the possibility of synergy.
+  </p>
+
+  <div class="do-dont">
+    <div class="card">
+      <h3 style="color:#22c55e">Do</h3>
+      <p>Assume others see things you don’t. Ask curious questions. Protect psychological safety.</p>
+    </div>
+    <div class="card">
+      <h3 style="color:#ef4444">Don’t</h3>
+      <p>Insist on your way, label people, avoid conflict, or use power to force decisions.</p>
+    </div>
+  </div>
+
+  <!-- EXPANDED ROADBLOCKS -->
+  <h3 style="margin-top:1.5rem;font-family:'Playfair Display',serif">Major roadblocks</h3>
+
+  <ul>
+    <li><strong>Defensiveness</strong> — protecting your idea instead of exploring others.</li>
+    <li><strong>Assumptions</strong> — believing you already know what the other person means.</li>
+    <li><strong>Low trust</strong> — people don’t feel safe to share honestly.</li>
+    <li><strong>Hidden agendas</strong> — pretending to collaborate while trying to win.</li>
+    <li><strong>Fear of conflict</strong> — avoiding the very differences that create synergy.</li>
+    <li><strong>Groupthink</strong> — agreeing too quickly to avoid discomfort.</li>
+  </ul>
+</section>
+
+<!-- SYNERGY PROFILES -->
+<section id="profiles">
+  <h2 class="section-title">Synergy Profiles</h2>
+  <p class="section-subtitle">
+    Everyone approaches differences differently. Understanding your profile helps you grow toward true synergy.
+  </p>
+
+  <div class="grid-3">
+
+    <!-- SHUNNER -->
+    <div class="card">
+      <h3>The Shunner’s Profile</h3>
+      <p>
+        Shunners see differences as uncomfortable, inconvenient, or even threatening. They prefer sameness because it feels predictable and safe. 
+        When faced with someone who thinks differently, a Shunner may withdraw, shut down the conversation, or try to avoid the person entirely.
+      </p>
+      <p>
+        Shunners often believe that differences create conflict, so they try to minimize or eliminate them. This mindset blocks creativity and prevents 
+        meaningful collaboration. Instead of exploring new ideas, Shunners stick to what they already know — even if it limits growth.
+      </p>
+      <p>
+        <strong>Core belief:</strong> “Differences cause problems.”<br/>
+        <strong>Hidden cost:</strong> Missed opportunities, shallow teamwork, and low innovation.<br/>
+        <strong>Growth path:</strong> Practice curiosity. Ask one sincere question before reacting.
+      </p>
+    </div>
+
+    <!-- TOLERATOR -->
+    <div class="card">
+      <h3>The Tolerator’s Profile</h3>
+      <p>
+        Tolerators acknowledge that differences exist, but they don’t necessarily value them. They “put up with” other perspectives without truly 
+        appreciating them. On the surface, Tolerators seem cooperative — but internally, they may feel annoyed, impatient, or superior.
+      </p>
+      <p>
+        Tolerators avoid conflict by keeping interactions polite but shallow. They don’t attack differences, but they don’t explore them either. 
+        This mindset prevents synergy because it stops just short of genuine collaboration.
+      </p>
+      <p>
+        <strong>Core belief:</strong> “Differences are fine… as long as they don’t get in my way.”<br/>
+        <strong>Hidden cost:</strong> Fake harmony, limited trust, and missed creative breakthroughs.<br/>
+        <strong>Growth path:</strong> Shift from “putting up with” differences to asking, “What can I learn from this?”
+      </p>
+    </div>
+
+    <!-- CELEBRATOR -->
+    <div class="card">
+      <h3>The Celebrator’s Profile</h3>
+      <p>
+        Celebrators see differences as powerful assets. They actively seek out diverse viewpoints because they know that creativity, innovation, 
+        and breakthrough solutions come from combining unique perspectives. Celebrators don’t just accept differences — they appreciate them.
+      </p>
+      <p>
+        Celebrators create environments where people feel safe to share openly. They listen deeply, ask thoughtful questions, and build on others’ 
+        ideas. This mindset leads naturally to synergy: solutions that are better than anything one person could create alone.
+      </p>
+      <p>
+        <strong>Core belief:</strong> “Differences make us stronger.”<br/>
+        <strong>Hidden strength:</strong> High trust, high creativity, and strong relationships.<br/>
+        <strong>Growth path:</strong> Continue inviting diverse voices and co‑creating solutions.
+      </p>
+    </div>
+
+  </div>
+
+  <p style="margin-top:1.5rem;">
+    These profiles aren’t fixed labels — they’re snapshots of how you currently respond to differences. 
+    Everyone can grow from Shunning → Tolerating → Celebrating. The goal isn’t perfection; it’s progress toward valuing the unique strengths 
+    each person brings to the table.
+  </p>
+</section>
+
+<!-- ADVANCED TECHNIQUES -->
+<section id="advanced">
+  <h2 class="section-title">Advanced synergy techniques</h2>
+  <p class="section-subtitle">
+    These tools help you unlock deeper levels of collaboration.
+  </p>
+
+  <h4>Reframing</h4>
+  <p>Turn disagreements into shared problems. Shift from “you vs. me” to “us vs. the problem.”</p>
+
+  <h4>Assumption Surfacing</h4>
+  <p>Ask: “What assumptions are we each making?” Hidden assumptions often block synergy.</p>
+
+  <h4>Need Mapping</h4>
+  <p>Identify the core needs behind each person’s position. Solutions become easier when needs are visible.</p>
+
+  <h4>Creative Pairing</h4>
+  <p>Combine two seemingly opposite ideas and explore what new possibilities emerge.</p>
+
+  <h4>Role Switching</h4>
+  <p>Have each person argue the other’s perspective. This builds empathy and reveals blind spots.</p>
+</section>
+
+<!-- WHAT SYNERGY FEELS LIKE -->
+<section id="feels">
+  <h2 class="section-title">What synergy feels like</h2>
+  <p class="section-subtitle">
+    You know synergy is happening when the conversation feels energizing, not draining.
+  </p>
+
+  <ul>
+    <li>People build on each other’s ideas instead of competing.</li>
+    <li>New insights emerge that surprise everyone.</li>
+    <li>There is laughter, creativity, and psychological safety.</li>
+    <li>The final solution feels exciting and meaningful.</li>
+  </ul>
+
+  <p>Synergy feels like discovery — not victory.</p>
+</section>
+
+<!-- WAYS NOT TO USE SYNERGY -->
+<section id="not">
+  <h2 class="section-title">Ways NOT to use synergy</h2>
+  <p class="section-subtitle">
+    These traps look like synergy on the surface but destroy it underneath.
+  </p>
+
+  <ul>
+    <li><strong>Fake synergy</strong> — pretending to collaborate while pushing your own agenda.</li>
+    <li><strong>Forced harmony</strong> — avoiding conflict to keep things “positive.”</li>
+    <li><strong>Compromise disguised as synergy</strong> — settling for a middle ground that satisfies no one.</li>
+    <li><strong>Over‑collaboration</strong> — involving everyone in decisions that don’t require synergy.</li>
+    <li><strong>Idea‑killing</strong> — shutting down ideas too early in the process.</li>
+  </ul>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2 class="section-title">Synergy gallery</h2>
+  <p class="section-subtitle">
+    A balanced mix of cinematic, abstract, futuristic, nature, minimalist, and illustrated synergy visuals.
+  </p>
+
+  <div class="grid-3">
+    <div class="image-main">
+      <img loading="eager" fetchpriority="high"
+        src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        alt="Team collaborating around a table" />
+    </div>
+    <div class="image-main">
+      <img loading="eager" fetchpriority="high"
+        src="https://images.pexels.com/photos/2566581/pexels-photo-2566581.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        alt="Abstract colorful shapes representing collaboration" />
+    </div>
+    <div class="image-main">
+      <img loading="eager" fetchpriority="high"
+        src="https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        alt="Hands with light effects" />
+    </div>
+    <div class="image-main">
+      <img loading="eager" fetchpriority="high"
+        src="https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        alt="Hands joining together" />
+    </div>
+    <div class="image-main">
+      <img loading="eager" fetchpriority="high"
+        src="https://images.pexels.com/photos/3184423/pexels-photo-3184423.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        alt="Team brainstorming" />
+    </div>
+    <div class="image-main">
+      <img loading="eager" fetchpriority="high"
+        src="https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg?auto=compress&cs=tinysrgb&w=1200"
+        alt="Minimalist office teamwork" />
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <h2 class="section-title">Synergy scenario quiz</h2>
+  <p class="section-subtitle">
+    Choose a difficulty level and see how deeply you think in terms of synergy.
+  </p>
+
+  <div class="quiz-layout">
+    <div class="quiz-card">
+      <label for="difficulty">Select difficulty:</label>
+      <select id="difficulty">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="expert">Expert</option>
+      </select>
+
+      <div id="quiz-question"></div>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback"></div>
+
+      <button class="btn-ghost" id="quiz-next-btn">Next</button>
+
+      <div id="final-score" class="final-score hidden">
+        <h3>Your Synergy Score</h3>
+        <p id="score-text"></p>
+        <p id="score-rating"></p>
+        <button class="btn-primary" onclick="restartQuiz()">Play again</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>How to think while you play</h3>
+      <p>
+        Look for answers that:<br/>
+        • Value both sides’ needs<br/>
+        • Involve listening and co‑creating<br/>
+        • Avoid fake harmony and power moves<br/>
+        • Feel energizing and respectful, not draining
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+</body>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  /* ============================================================
+     QUESTION BANK — 10 PER DIFFICULTY
+  ============================================================ */
+  const questionBank = {
+    beginner: [
+      {
+        question: "What is the simplest definition of synergy?",
+        options: [
+          { text: "Creating a better solution together than anyone could alone.", correct: true, why: "Synergy is 1 + 1 = 3." },
+          { text: "Compromising so each person gives up something.", correct: false, why: "Compromise is not synergy." },
+          { text: "Letting the leader decide for everyone.", correct: false, why: "Authority ≠ synergy." }
+        ]
+      },
+      {
+        question: "Synergy is most closely related to:",
+        options: [
+          { text: "Win‑win thinking.", correct: true, why: "Synergy grows out of win‑win." },
+          { text: "Win‑lose competition.", correct: false, why: "Win‑lose destroys trust." },
+          { text: "Avoiding conflict.", correct: false, why: "Avoidance blocks synergy." }
+        ]
+      },
+      {
+        question: "Which phrase best matches synergy?",
+        options: [
+          { text: "Not your way or my way, but a better way.", correct: true, why: "This is the classic definition." },
+          { text: "My way or the highway.", correct: false, why: "That’s win‑lose." },
+          { text: "Let’s flip a coin.", correct: false, why: "Randomness isn’t synergy." }
+        ]
+      },
+      {
+        question: "Synergy treats differences as:",
+        options: [
+          { text: "Raw material for creativity.", correct: true, why: "Differences fuel synergy." },
+          { text: "Threats.", correct: false, why: "Threat mindset kills synergy." },
+          { text: "Annoyances.", correct: false, why: "Tolerance ≠ valuing." }
+        ]
+      },
+      {
+        question: "Which habit directly supports synergy?",
+        options: [
+          { text: "Seek first to understand.", correct: true, why: "Habit 5 enables Habit 6." },
+          { text: "Think lose‑win.", correct: false, why: "Lose‑win undermines synergy." },
+          { text: "Sharpen the saw.", correct: false, why: "Helpful, but not foundational." }
+        ]
+      },
+      {
+        question: "A sign synergy is happening:",
+        options: [
+          { text: "Both people feel heard and excited.", correct: true, why: "Synergy feels energizing." },
+          { text: "One person wins.", correct: false, why: "Win‑lose ≠ synergy." },
+          { text: "Everyone feels drained.", correct: false, why: "That’s conflict, not synergy." }
+        ]
+      },
+      {
+        question: "Which behavior supports synergy?",
+        options: [
+          { text: "Inviting quiet people to share ideas.", correct: true, why: "Synergy includes all voices." },
+          { text: "Only listening to loud voices.", correct: false, why: "That narrows creativity." },
+          { text: "Shutting down ideas quickly.", correct: false, why: "Kills innovation." }
+        ]
+      },
+      {
+        question: "Synergy is most likely when people:",
+        options: [
+          { text: "Trust each other.", correct: true, why: "Trust is the soil synergy grows in." },
+          { text: "Compete to win.", correct: false, why: "Competition blocks collaboration." },
+          { text: "Hide concerns.", correct: false, why: "Hidden concerns prevent synergy." }
+        ]
+      },
+      {
+        question: "A synergistic mindset sounds like:",
+        options: [
+          { text: "I might be missing something — tell me more.", correct: true, why: "Curiosity fuels synergy." },
+          { text: "I already know everything.", correct: false, why: "Closed thinking kills synergy." },
+          { text: "I’ll pretend to listen.", correct: false, why: "Manipulation destroys trust." }
+        ]
+      },
+      {
+        question: "When you synergize with someone, you:",
+        options: [
+          { text: "Look for a solution better for both of you.", correct: true, why: "Mutual benefit is key." },
+          { text: "Try to win politely.", correct: false, why: "Winning ≠ synergy." },
+          { text: "Give in to avoid conflict.", correct: false, why: "Lose‑win ≠ synergy." }
+        ]
+      }
+    ],
+
+    intermediate: [
+      {
+        question: "Two teammates disagree on a design. What is the synergistic move?",
+        options: [
+          { text: "Blend both ideas into a stronger one.", correct: true, why: "Synergy = third alternative." },
+          { text: "Pick the popular idea.", correct: false, why: "Popularity ≠ quality." },
+          { text: "Let the manager decide.", correct: false, why: "Bypasses synergy." }
+        ]
+      },
+      {
+        question: "A friend feels unheard. What builds synergy?",
+        options: [
+          { text: "Invite them to fully share their view.", correct: true, why: "Understanding first." },
+          { text: "Tell them to calm down.", correct: false, why: "Dismissive." },
+          { text: "Ignore it.", correct: false, why: "Avoidance kills trust." }
+        ]
+      },
+      {
+        question: "Opposite working styles can create synergy when:",
+        options: [
+          { text: "You design roles around strengths.", correct: true, why: "Synergy leverages differences." },
+          { text: "You force them to adopt your style.", correct: false, why: "Control ≠ synergy." },
+          { text: "You avoid working together.", correct: false, why: "Avoidance ≠ synergy." }
+        ]
+      },
+      {
+        question: "Someone suggests a naive idea. A synergistic response:",
+        options: [
+          { text: "Ask questions to understand it.", correct: true, why: "Hidden value may exist." },
+          { text: "Laugh it off.", correct: false, why: "Shaming kills safety." },
+          { text: "Ignore it.", correct: false, why: "Silence discourages input." }
+        ]
+      },
+      {
+        question: "Two classmates want different topics. Synergy looks like:",
+        options: [
+          { text: "Combine elements of both topics.", correct: true, why: "Blend strengths." },
+          { text: "Flip a coin.", correct: false, why: "Random ≠ synergy." },
+          { text: "Let the louder person choose.", correct: false, why: "Unfair ≠ synergy." }
+        ]
+      },
+      {
+        question: "A team is stuck between two options. A synergistic leader says:",
+        options: [
+          { text: "What are we not seeing yet?", correct: true, why: "Opens creativity." },
+          { text: "Just pick one.", correct: false, why: "Rushing kills synergy." },
+          { text: "We’ll use my idea.", correct: false, why: "Power move." }
+        ]
+      },
+      {
+        question: "Someone strongly disagrees with you. A synergistic move:",
+        options: [
+          { text: "Ask them to explain their reasoning.", correct: true, why: "Understanding unlocks synergy." },
+          { text: "Repeat your point louder.", correct: false, why: "Volume ≠ clarity." },
+          { text: "End the conversation.", correct: false, why: "Avoidance ≠ synergy." }
+        ]
+      },
+      {
+        question: "In a family decision, synergy means:",
+        options: [
+          { text: "Honoring everyone’s core needs.", correct: true, why: "Needs > positions." },
+          { text: "Parents decide everything.", correct: false, why: "One‑sided." },
+          { text: "Kids complain until they win.", correct: false, why: "Manipulation ≠ synergy." }
+        ]
+      },
+      {
+        question: "A quiet teammate has ideas. A synergistic action:",
+        options: [
+          { text: "Invite them in.", correct: true, why: "Inclusion fuels synergy." },
+          { text: "Assume they have nothing to add.", correct: false, why: "Assumptions block synergy." },
+          { text: "Talk more to fill silence.", correct: false, why: "Crowds them out." }
+        ]
+      },
+      {
+        question: "You always push your idea first. To move toward synergy:",
+        options: [
+          { text: "Ask others to share first.", correct: true, why: "Habit 5 → Habit 6." },
+          { text: "Keep doing it; it’s efficient.", correct: false, why: "Efficiency ≠ synergy." },
+          { text: "Stop sharing ideas entirely.", correct: false, why: "Your voice matters too." }
+        ]
+      }
+    ],
+
+    expert: [
+      {
+        question: "Two departments want the same resources. Synergy means:",
+        options: [
+          { text: "Create a solution that increases total value.", correct: true, why: "Expand the pie." },
+          { text: "Fight for your share.", correct: false, why: "Scarcity mindset." },
+          { text: "Ask leadership to choose.", correct: false, why: "Win‑lose dynamic." }
+        ]
+      },
+      {
+        question: "A teammate proposes an unrealistic idea. Synergistic response:",
+        options: [
+          { text: "Explore the problem behind the idea.", correct: true, why: "Find the value inside it." },
+          { text: "Reject it immediately.", correct: false, why: "Kills creativity." },
+          { text: "Let them try alone.", correct: false, why: "Separates collaboration." }
+        ]
+      },
+      {
+        question: "Two people interpret data differently. Synergy step:",
+        options: [
+          { text: "Explore assumptions behind each view.", correct: true, why: "Assumptions shape interpretation." },
+          { text: "Debate until one wins.", correct: false, why: "Win‑lose dynamic." },
+          { text: "Ignore disagreement.", correct: false, why: "Avoidance ≠ synergy." }
+        ]
+      },
+      {
+        question: "A cross‑functional team is stuck in turf wars. Synergy requires:",
+        options: [
+          { text: "Refocus on shared outcomes.", correct: true, why: "Shared goals unify." },
+          { text: "Reward the most aggressive team.", correct: false, why: "Reinforces silos." },
+          { text: "Avoid conflict.", correct: false, why: "Avoidance blocks synergy." }
+        ]
+      },
+      {
+        question: "In a negotiation, synergy looks like:",
+        options: [
+          { text: "List non‑negotiable needs and design solutions around them.", correct: true, why: "Needs > positions." },
+          { text: "Split the difference.", correct: false, why: "Compromise ≠ synergy." },
+          { text: "Side with the powerful party.", correct: false, why: "Destroys trust." }
+        ]
+      },
+      {
+        question: "A diverse team wants synergy. First step:",
+        options: [
+          { text: "Surface and explore differences.", correct: true, why: "Differences = fuel." },
+          { text: "Ask everyone to act the same.", correct: false, why: "Forcing sameness kills diversity." },
+          { text: "Ignore differences.", correct: false, why: "Blindness ≠ synergy." }
+        ]
+      },
+      {
+        question: "You notice groupthink. Synergistic facilitator:",
+        options: [
+          { text: "Invite dissenting views.", correct: true, why: "Dissent = creativity." },
+          { text: "Praise fast agreement.", correct: false, why: "Fast agreement hides fear." },
+          { text: "Discourage disagreement.", correct: false, why: "False harmony ≠ synergy." }
+        ]
+      },
+      {
+        question: "Someone says, “We just see the world differently.” Synergistic reply:",
+        options: [
+          { text: "Exactly — let’s build from both views.", correct: true, why: "Differences → synergy." },
+          { text: "Then we shouldn’t work together.", correct: false, why: "Gives up too early." },
+          { text: "One of us must be wrong.", correct: false, why: "Win‑lose framing." }
+        ]
+      },
+      {
+        question: "To foster synergy in strategy sessions:",
+        options: [
+          { text: "Separate idea generation from evaluation.", correct: true, why: "Protects creativity." },
+          { text: "Critique ideas immediately.", correct: false, why: "Shuts people down." },
+          { text: "Only allow senior ideas.", correct: false, why: "Hierarchy ≠ synergy." }
+        ]
+      },
+      {
+        question: "A team has a history of mistrust. Before synergy:",
+        options: [
+          { text: "Rebuild trust and safety.", correct: true, why: "Synergy requires trust." },
+          { text: "Push them into collaboration.", correct: false, why: "Forcing ≠ synergy." },
+          { text: "Ignore the past.", correct: false, why: "Unresolved issues resurface." }
+        ]
+      }
+    ]
+  };
+
+  /* ============================================================
+     HELPERS
+  ============================================================ */
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  /* ============================================================
+     STATE
+  ============================================================ */
+  let currentQuestions = [];
+  let currentIndex = 0;
+  let score = 0;
+  let answered = false;
+
+  /* ============================================================
+     ELEMENTS
+  ============================================================ */
+  const questionEl = document.getElementById("quiz-question");
+  const optionsEl = document.getElementById("quiz-options");
+  const feedbackEl = document.getElementById("quiz-feedback");
+  const nextBtn = document.getElementById("quiz-next-btn");
+  const finalScoreEl = document.getElementById("final-score");
+  const scoreTextEl = document.getElementById("score-text");
+  const scoreRatingEl = document.getElementById("score-rating");
+  const difficultySelect = document.getElementById("difficulty");
+
+  if (!questionEl || !optionsEl || !feedbackEl || !nextBtn || !finalScoreEl || !scoreTextEl || !scoreRatingEl || !difficultySelect) {
+    console.error("Quiz elements not found. Check your HTML IDs.");
+    return;
+  }
+
+  /* ============================================================
+     COUNTER + PROGRESS BAR
+  ============================================================ */
+  const counterEl = document.createElement("div");
+  counterEl.style.margin = "0.5rem 0";
+  counterEl.style.fontSize = "0.9rem";
+  counterEl.style.color = "#9ca3af";
+  questionEl.before(counterEl);
+
+  const progressBarContainer = document.createElement("div");
+  progressBarContainer.style.width = "100%";
+  progressBarContainer.style.height = "8px";
+  progressBarContainer.style.background = "rgba(255,255,255,0.1)";
+  progressBarContainer.style.borderRadius = "999px";
+  progressBarContainer.style.margin = "0.5rem 0 1rem 0";
+
+  const progressBar = document.createElement("div");
+  progressBar.style.height = "100%";
+  progressBar.style.width = "0%";
+  progressBar.style.background = "linear-gradient(to right, #22c55e, #7c3aed)";
+  progressBar.style.borderRadius = "999px";
+  progressBar.style.transition = "width 0.3s ease";
+
+  progressBarContainer.appendChild(progressBar);
+  questionEl.before(progressBarContainer);
+
+  /* ============================================================
+     START QUIZ
+  ============================================================ */
+  function startQuiz() {
+    const difficulty = difficultySelect.value;
+    currentQuestions = shuffleArray([...questionBank[difficulty]]);
+    currentIndex = 0;
+    score = 0;
+    answered = false;
+    finalScoreEl.classList.add("hidden");
+    nextBtn.textContent = "Next";
+    renderQuestion();
+  }
+
+  /* ============================================================
+     RENDER QUESTION
+  ============================================================ */
+  function renderQuestion() {
+    const q = currentQuestions[currentIndex];
+    questionEl.textContent = q.question;
+    optionsEl.innerHTML = "";
+    feedbackEl.textContent = "";
+    answered = false;
+
+    counterEl.textContent = `Question ${currentIndex + 1} of ${currentQuestions.length}`;
+    progressBar.style.width = ((currentIndex) / currentQuestions.length) * 100 + "%";
+
+    const shuffledOptions = shuffleArray([...q.options]);
+
+    shuffledOptions.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.className = "quiz-option";
+      btn.textContent = opt.text;
+      btn.dataset.correct = opt.correct ? "true" : "false";
+      btn.addEventListener("click", () => handleAnswer(btn, opt));
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  /* ============================================================
+     HANDLE ANSWER
+  ============================================================ */
+  function handleAnswer(btn, opt) {
+    if (answered) return;
+    answered = true;
+
+    if (opt.correct) {
+      score++;
+      btn.classList.add("correct");
+      feedbackEl.innerHTML = "<strong>Correct.</strong> " + opt.why;
+    } else {
+      btn.classList.add("incorrect");
+      feedbackEl.innerHTML = "<strong>Not quite.</strong> " + opt.why;
+    }
+
+    const all = optionsEl.querySelectorAll(".quiz-option");
+    all.forEach((b) => {
+      if (b.dataset.correct === "true") {
+        b.classList.add("correct");
+      }
+      b.disabled = true;
+    });
+
+    if (currentIndex === currentQuestions.length - 1) {
+      nextBtn.textContent = "See your score";
+    }
+  }
+
+  /* ============================================================
+     SHOW FINAL SCORE
+  ============================================================ */
+  function showFinalScore() {
+    const total = currentQuestions.length;
+    scoreTextEl.textContent = `You scored ${score} out of ${total}.`;
+
+    const ratio = score / total;
+    if (ratio === 1) {
+      scoreRatingEl.textContent = "Perfect synergy. You deeply understand Habit 6.";
+    } else if (ratio >= 0.7) {
+      scoreRatingEl.textContent = "Strong grasp of synergy. Keep practicing in real situations.";
+    } else if (ratio >= 0.4) {
+      scoreRatingEl.textContent = "Decent start. Review the ideas and try again.";
+    } else {
+      scoreRatingEl.textContent = "Synergy is still new territory. Revisit the content and retake the quiz.";
+    }
+
+    finalScoreEl.classList.remove("hidden");
+    progressBar.style.width = "100%";
+    counterEl.textContent = `Finished · ${total} questions`;
+  }
+
+  /* ============================================================
+     NEXT BUTTON
+  ============================================================ */
+  nextBtn.addEventListener("click", () => {
+    if (!answered) {
+      feedbackEl.textContent = "Choose an answer before moving on.";
+      return;
+    }
+
+    if (currentIndex < currentQuestions.length - 1) {
+      currentIndex++;
+      renderQuestion();
+    } else {
+      showFinalScore();
+    }
+  });
+
+  /* ============================================================
+     DIFFICULTY CHANGE
+  ============================================================ */
+  difficultySelect.addEventListener("change", () => {
+    startQuiz();
+  });
+
+  /* ============================================================
+     INITIALIZE
+  ============================================================ */
+  startQuiz();
+});
+</script>
+<script>
+/* ============================================================
+   LIGHT / DARK MODE TOGGLE — Self-contained, no HTML edits needed
+============================================================ */
+
+/* 1. Inject theme CSS */
+const themeStyles = document.createElement("style");
+themeStyles.textContent = `
+:root {
+  --bg: #0f172a;
+  --text: #f1f5f9;
+  --card-bg: rgba(30, 41, 59, 0.9);
+  --card-border: rgba(148,163,184,0.35);
+  --accent: linear-gradient(to right, #22c55e, #7c3aed);
+  --subtitle: #94a3b8;
+  --transition: 0.35s ease;
+}
+
+.light-mode {
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --card-bg: rgba(255,255,255,0.85);
+  --card-border: rgba(0,0,0,0.15);
+  --subtitle: #475569;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background var(--transition), color var(--transition);
+}
+
+.card, .quiz-card {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  transition: background var(--transition), border var(--transition);
+}
+
+.section-subtitle {
+  color: var(--subtitle) !important;
+  transition: color var(--transition);
+}
+
+/* Toggle button */
+#theme-toggle {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  background: var(--accent);
+  color: white;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  z-index: 999;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+#theme-toggle:hover {
+  transform: translateY(-3px);
+}
+`;
+document.head.appendChild(themeStyles);
+
+/* 2. Create toggle button */
+const toggleBtn = document.createElement("button");
+toggleBtn.id = "theme-toggle";
+toggleBtn.textContent = "Light mode";
+document.body.appendChild(toggleBtn);
+
+/* 3. Load saved theme */
+if (localStorage.getItem("theme") === "light") {
+  document.body.classList.add("light-mode");
+  toggleBtn.textContent = "Dark mode";
+}
+
+/* 4. Toggle logic */
+toggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("light-mode");
+
+  const isLight = document.body.classList.contains("light-mode");
+  toggleBtn.textContent = isLight ? "Dark mode" : "Light mode";
+
+  localStorage.setItem("theme", isLight ? "light" : "dark");
+});
+</script>
+<script>
+/* ============================================================
+   SIMPLE SCROLL ANIMATIONS
+   • Fade + slide-up
+   • Animates on scroll down AND up
+   • Minimal, clean, elegant
+============================================================ */
+
+/* 1. Inject simple animation CSS */
+const simpleAnimStyles = document.createElement("style");
+simpleAnimStyles.textContent = `
+.scroll-simple {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.scroll-simple.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+`;
+document.head.appendChild(simpleAnimStyles);
+
+/* 2. Apply to key elements */
+const simpleElements = document.querySelectorAll(
+  "section, .card, .quiz-card, h2.section-title, .grid-3 > *"
+);
+
+simpleElements.forEach(el => el.classList.add("scroll-simple"));
+
+/* 3. Intersection Observer for scroll-linked reveal */
+const simpleObserver = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      } else {
+        entry.target.classList.remove("visible"); // animate on scroll up too
+      }
+    });
+  },
+  { threshold: 0.2 }
+);
+
+simpleElements.forEach(el => simpleObserver.observe(el));
+</script>
+<script>
+/* ============================================================
+   BACK TO TOP BUTTON + SOFT BACKGROUND PACK
+   • Floating back-to-top button
+   • Soft gradient background
+   • No HTML edits needed
+============================================================ */
+
+/* 1. Inject CSS */
+const bgStyles = document.createElement("style");
+bgStyles.textContent = `
+
+/* Soft gradient background */
+body {
+  background: radial-gradient(
+      circle at 20% 20%,
+      rgba(124, 58, 237, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(34, 197, 94, 0.18),
+      transparent 60%
+    ),
+    #0f172a;
+  background-attachment: fixed;
+  transition: background 0.4s ease;
+}
+
+/* Back to top button */
+#back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: linear-gradient(to right, #22c55e, #7c3aed);
+  color: white;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 999;
+}
+#back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+#back-to-top:hover {
+  transform: translateY(-4px);
+}
+`;
+document.head.appendChild(bgStyles);
+
+/* 2. Create Back to Top button */
+const backBtn = document.createElement("button");
+backBtn.id = "back-to-top";
+backBtn.textContent = "Back to top";
+document.body.appendChild(backBtn);
+
+/* 3. Show/hide on scroll */
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 400) backBtn.classList.add("visible");
+  else backBtn.classList.remove("visible");
+});
+
+/* 4. Smooth scroll to top */
+backBtn.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
